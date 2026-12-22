@@ -37,6 +37,9 @@ function validatePosts(posts: string[]): void {
     }
     const handle = match[1].toLowerCase();
     const id = match[2];
+    if (id.length < 10) {
+      throw new Error(`Post id too short: ${id}`);
+    }
     if (handle === "makefunai") {
       throw new Error("POSTS.json must name the entrant's posts, not make.fun's");
     }
